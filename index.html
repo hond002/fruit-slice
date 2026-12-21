@@ -259,7 +259,7 @@ button:disabled {
         </div>
         <div class="card">
             <div class="label">LIFE / 生命</div>
-            <div id="lives">❤️❤️❤️</div>
+            <div id="lives">❤️ × 30</div>
         </div>
     </div>
     <div id="combo"></div>
@@ -695,8 +695,7 @@ function drawHand() {
 }
 function updateHUD() {
     $("score").textContent = score;
-    $("lives").textContent =
-        "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+    $("lives").textContent = "❤️ × " + lives;
     $("best").textContent = "🏆 最高分 " + Math.max(score, best);
 }
 let previousTime = performance.now();
@@ -889,7 +888,7 @@ async function detectLoop(session) {
 function startGame(selectedMode) {
     mode = selectedMode;
     score = 0;
-    lives = 3;
+    lives = 30;
     combo = 0;
     lastCut = -1000;
     shake = 0;
