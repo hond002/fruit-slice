@@ -255,7 +255,7 @@ button:disabled {
         </div>
         <div class="card">
             <div class="label">TIME / 时间</div>
-            <div id="timer">60</div>
+            <div id="timer">90</div>
         </div>
         <div class="card">
             <div class="label">LIFE / 生命</div>
@@ -279,7 +279,7 @@ button:disabled {
             🍊 切开水果，每个获得 10 分<br>
             🔥 快速连续切割可触发连击<br>
             💣 避开炸弹，保护你的生命<br>
-            ⏱️ 在 60 秒内挑战最高分
+            ⏱️ 在 90 秒内挑战最高分
         </div>
         <button class="primary" id="cameraBtn">
             📷 开启摄像头 · 体感模式
@@ -706,7 +706,7 @@ function frame(now) {
     drawBackground();
     if (playing) {
         const elapsed = (now - startTime) / 1000;
-        const remaining = Math.max(0, Math.ceil(60 - elapsed));
+        const remaining = Math.max(0, Math.ceil(90 - elapsed));
         $("timer").textContent = remaining;
         $("timer").style.color = remaining <= 10 ? "#ff5555" : "#54ffe0";
         if (remaining <= 0) {
@@ -904,7 +904,7 @@ function startGame(selectedMode) {
     playing = true;
     $("menu").style.display = "none";
     $("quit").style.display = "block";
-    $("timer").textContent = 60;
+    $("timer").textContent = 90;
     $("status").textContent =
         mode === "camera"
         ? "🖐️ 请伸出食指，开始切水果"
