@@ -259,7 +259,7 @@ button:disabled {
         </div>
         <div class="card">
             <div class="label">LIFE / 生命</div>
-            <div id="lives">❤️❤️❤️❤️❤️</div>
+            <div id="lives">❤️❤️❤️</div>
         </div>
     </div>
     <div id="combo"></div>
@@ -325,8 +325,7 @@ let texts = [];
 let trail = [];
 let handPoints = [];
 let score = 0;
-const MAX_LIVES = 5; // 最大生命数，改这个数字即可
-let lives = MAX_LIVES;
+let lives = 3;
 let combo = 0;
 let lastCut = -1000;
 let playing = false;
@@ -528,7 +527,7 @@ function drawFruit(f, cut = false) {
     ctx.restore();
 }
 function spawnFruit() {
-    const r = Math.min(72, Math.max(38, W * .06)) * rand(.9, 1.1);
+    const r = Math.min(48, Math.max(25, W * .042)) * rand(.85, 1.15);
     const x = rand(r + 10, W - r - 10);
     const elapsed = (performance.now() - startTime) / 1000;
     const bomb = elapsed > 4 && Math.random() < .14;
@@ -697,7 +696,7 @@ function drawHand() {
 function updateHUD() {
     $("score").textContent = score;
     $("lives").textContent =
-        "❤️".repeat(lives) + "🖤".repeat(MAX_LIVES - lives);
+        "❤️".repeat(lives) + "🖤".repeat(3 - lives);
     $("best").textContent = "🏆 最高分 " + Math.max(score, best);
 }
 let previousTime = performance.now();
@@ -890,7 +889,7 @@ async function detectLoop(session) {
 function startGame(selectedMode) {
     mode = selectedMode;
     score = 0;
-    lives = MAX_LIVES;
+    lives = 3;
     combo = 0;
     lastCut = -1000;
     shake = 0;
